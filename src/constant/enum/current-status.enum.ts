@@ -1,4 +1,4 @@
 export enum ECarrentStatus {
-  InProgress = 'in_progress',
-  Completed = 'completes',
+  IN_PROGRESS = 'in_progress',
+  COMPLETED = 'completed',
 }

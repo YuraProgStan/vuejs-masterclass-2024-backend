@@ -10,6 +10,7 @@ export interface AppConfiguration {
   postgresPassword: string;
   postgresPort: number;
   postgresUser: string;
+  frontendBaseUrl: string;
 }
 
 export const appConfig = registerAs(
@@ -24,5 +25,6 @@ export const appConfig = registerAs(
     postgresPassword: process.env.POSTGRES_PASSWORD ?? '',
     postgresPort: parseInt(process.env.POSTGRES_PORT || '5432', 10),
     postgresUser: process.env.POSTGRES_USER ?? '',
+    frontendBaseUrl: `http://${process.env.FRONTEND_BASE_URL}`,
   }),
 );

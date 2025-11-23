@@ -1,6 +1,7 @@
-import { DataSource } from 'typeorm';
+import { DataSource, DataSourceOptions } from 'typeorm';
 import { ConfigService } from '@nestjs/config';
 import { ProjectEntity } from './entity/project.entity';
+import { TaskEntity } from './entity/task.entity';
 
 export const createDataSource = (configService: ConfigService): DataSource => {
   return new DataSource({
@@ -10,7 +11,7 @@ export const createDataSource = (configService: ConfigService): DataSource => {
     username: configService.get<string>('app.postgresUser'),
     password: configService.get<string>('app.postgresPassword'),
     database: configService.get<string>('app.postgresDb'),
-    entities: [ProjectEntity],
+    entities: [ProjectEntity, TaskEntity],
     migrations: [],
     synchronize: true,
     logging: true,
@@ -18,4 +19,21 @@ export const createDataSource = (configService: ConfigService): DataSource => {
     //   rejectUnauthorized: false,
     // },
   });
+};
+
+export const createDataSourceOptionsFromEnv = (
+  env: NodeJS.ProcessEnv,
+): DataSourceOptions => {
+  return {
+    type: 'postgres',
+    host: env.POSTGRES_HOST,
+    port: Number(env.POSTGRES_PORT),
+    username: env.POSTGRES_USER,
+    password: env.POSTGRES_PASSWORD,
+    database: env.POSTGRES_DB,
+    entities: [ProjectEntity, TaskEntity],
+    migrations: [],
+    synchronize: true,
+    logging: true,
+  };
 };

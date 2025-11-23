@@ -14,7 +14,7 @@ export class ProjectEntity extends BaseEntity {
   @Column({
     type: 'enum',
     enum: ECarrentStatus,
-    default: ECarrentStatus.InProgress,
+    default: ECarrentStatus.IN_PROGRESS,
   })
   status: ECarrentStatus;
 
