@@ -1,8 +1,9 @@
-import { Entity, Column, Unique } from 'typeorm';
+import { Entity, Column, Unique, OneToMany } from 'typeorm';
 import { BaseEntity } from './base-entity';
+import { TaskEntity } from './task.entity';
 import { ECarrentStatus } from '../../../constant';
 
-@Entity({ name: 'project' })
+@Entity({ name: 'projects' })
 @Unique('project_slug', ['slug'])
 export class ProjectEntity extends BaseEntity {
   @Column({ type: 'varchar', nullable: false })
@@ -20,4 +21,7 @@ export class ProjectEntity extends BaseEntity {
 
   @Column('varchar', { array: true, default: () => 'ARRAY[]::varchar[]' })
   collaborators: string[];
+
+  @OneToMany(() => TaskEntity, (task) => task.projects)
+  tasks?: TaskEntity[];
 }

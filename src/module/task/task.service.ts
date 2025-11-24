@@ -8,9 +8,11 @@ export class TaskService {
   constructor(private taskRepository: TaskRepository) {}
   async getAll(): Promise<TaskEntity[]> {
     try {
-      return await this.taskRepository.getAll();
+      return await this.taskRepository.getAll({
+        relations: [{ name: 'projects', select: ['id', 'name', 'slug'] }],
+      });
     } catch (error) {
-      console.error('Failed to fetch carrier', error);
+      console.error('Failed to fetch tasks', error);
       throw error;
     }
   }
@@ -20,7 +22,9 @@ export class TaskService {
   }
 
   async save(dto: TaskCreateDto): Promise<TaskEntity> {
-    const exist = await this.taskRepository.getOne({ slug: dto.slug });
+    const exist = await this.taskRepository.getOne({
+      where: { slug: dto.slug },
+    });
 
     if (exist) {
       throw new BadRequestException(

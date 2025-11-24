@@ -3,7 +3,7 @@ import { BaseEntity } from './base-entity';
 import { ECarrentStatus } from '../../../constant';
 import { ProjectEntity } from './project.entity';
 
-@Entity({ name: 'task' })
+@Entity({ name: 'tasks' })
 @Unique('task_slug', ['slug'])
 export class TaskEntity extends BaseEntity {
   @Column({ type: 'varchar', nullable: false })
@@ -30,7 +30,7 @@ export class TaskEntity extends BaseEntity {
 
   @ManyToOne(() => ProjectEntity, { nullable: false })
   @JoinColumn({ name: 'projectId' })
-  project?: ProjectEntity;
+  projects?: ProjectEntity;
 
   @Column('varchar', { array: true, default: () => 'ARRAY[]::varchar[]' })
   collaborators: string[];

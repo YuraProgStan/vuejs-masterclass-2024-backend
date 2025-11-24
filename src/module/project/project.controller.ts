@@ -12,9 +12,10 @@ export class ProjectController {
     return this.projectService.getAll();
   }
 
-  @Get(':id')
-  async getOne(@Param('id') id: string): Promise<ProjectEntity | null> {
-    return this.projectService.getById(id);
+  @Get(':slug')
+  async getBySlug(@Param('slug') slug: string): Promise<ProjectEntity | null> {
+    console.log('getBySlug')
+    return this.projectService.getOne(slug);
   }
 
   @Post()

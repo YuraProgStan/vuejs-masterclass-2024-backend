@@ -15,12 +15,26 @@ export class ProjectService {
     }
   }
 
-  async getById(id): Promise<ProjectEntity | null> {
+  async getById(id: string): Promise<ProjectEntity | null> {
     return await this.projectRepository.getById(id);
   }
 
+  async getOne(slug: string): Promise<ProjectEntity | null> {
+    return await this.projectRepository.getOne({
+      where: { slug },
+      relations: [
+        {
+          name: 'tasks',
+          select: ['id', 'name', 'description', 'slug', 'dueDate'],
+        },
+      ],
+    });
+  }
+
   async save(dto: ProjectCreateDto): Promise<ProjectEntity> {
-    const exist = await this.projectRepository.getOne({ slug: dto.slug });
+    const exist = await this.projectRepository.getOne({
+      where: { slug: dto.slug },
+    });
 
     if (exist) {
       throw new BadRequestException(
