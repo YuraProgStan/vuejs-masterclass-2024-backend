@@ -1,19 +1,5 @@
 {
   "extends": "./tsconfig.json",
-  "exclude": ["node_modules", "test", "dist", "**/*spec.ts"],
-  "compilerOptions": {
-    "outDir": "./dist",
-    "baseUrl": "./",
-    "paths": {
-      "@config/*": ["config/*"],
-      "@constant/*": ["constant/*"],
-      "@db/*": ["db/*"],
-      "@filter/*": ["filter/*"],
-      "@module/*": ["module/*"],
-      "@scheduler/*": ["scheduler/*"],
-      "@type/*": ["type/*"],
-      "@util/*": ["util/*"]
-    }
-  },
-  "include": ["src/**/*.ts"],
+  "exclude": ["node_modules", "test", "dist", "**/*spec.ts", "data-source.ts"]
 }
+

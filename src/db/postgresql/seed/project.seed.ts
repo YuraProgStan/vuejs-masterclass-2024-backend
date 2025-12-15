@@ -14,6 +14,7 @@ export const projectSeed = async (ds: DataSource) => {
     const name = faker.lorem.words(3);
     return {
       name,
+      description: faker.lorem.paragraph(2),
       slug: name.toLowerCase().replace(/ /g, '-'),
       status: faker.helpers.arrayElement([
         ECarrentStatus.IN_PROGRESS,

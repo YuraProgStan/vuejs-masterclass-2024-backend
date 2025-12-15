@@ -1,7 +1,7 @@
 import { Injectable, BadRequestException } from '@nestjs/common';
 import { ProjectRepository } from './project.repository';
-import { ProjectEntity } from '../../db/index';
 import { ProjectCreateDto } from './dto/project.create.dto';
+import { ProjectEntity } from '@db/index';
 
 @Injectable()
 export class ProjectService {

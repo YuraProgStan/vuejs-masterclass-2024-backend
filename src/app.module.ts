@@ -4,10 +4,21 @@ import { AppService } from './app.service';
 import { ConfigAppModule } from './config.app.module';
 import { ProjectModule } from './module/project/project.module';
 import { TaskModule } from './module/task/task.module';
+import { AuthModule } from './module/auth/auth.module';
+import { APP_GUARD } from '@nestjs/core';
+import { JwtAuthGuard } from '@common/index';
+import { JwtStrategy } from '@module/auth/jwt.strategy';
 
 @Module({
-  imports: [ConfigAppModule, ProjectModule, TaskModule],
+  imports: [ConfigAppModule, ProjectModule, TaskModule, AuthModule],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    AppService,
+    JwtStrategy,
+    {
+      provide: APP_GUARD,
+      useClass: JwtAuthGuard,
+    },
+  ],
 })
 export class AppModule {}

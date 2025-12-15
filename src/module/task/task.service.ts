@@ -21,6 +21,18 @@ export class TaskService {
     return await this.taskRepository.getById(id);
   }
 
+  async getOne(id: string): Promise<TaskEntity | null> {
+    return await this.taskRepository.getOne({
+      where: { id },
+      relations: [
+        {
+          name: 'projects',
+          select: ['id', 'name', 'description'],
+        },
+      ],
+    });
+  }
+
   async save(dto: TaskCreateDto): Promise<TaskEntity> {
     const exist = await this.taskRepository.getOne({
       where: { slug: dto.slug },

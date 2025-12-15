@@ -1,42 +1,28 @@
 {
+  "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "module": "nodenext",
-    "moduleResolution": "nodenext",
-    "resolvePackageJsonExports": true,
-    "esModuleInterop": true,
-    "isolatedModules": true,
-    "declaration": true,
-    "removeComments": true,
-    "emitDecoratorMetadata": true,
-    "experimentalDecorators": true,
-    "allowSyntheticDefaultImports": true,
-    "target": "ES2023",
-    "sourceMap": true,
+    "declaration": false,
     "outDir": "./dist",
     "baseUrl": "./src",
-    "incremental": true,
-    "skipLibCheck": true,
-    "strictNullChecks": true,
-    "forceConsistentCasingInFileNames": true,
-    "noImplicitAny": false,
-    "strictBindCallApply": false,
-    "noFallthroughCasesInSwitch": false,
     "paths": {
-      "@config/*": ["config/*"],
-      "@constant/*": ["constant/*"],
-      "@db/*": ["db/*"],
-      "@filter/*": ["filter/*"],
-      "@module/*": ["module/*"],
-      "@type/*": ["type/*"],
-      "@util/*": ["util/*"]
+      "@config/*": ["./config/*"],
+      "@constant/*": ["./constant/*"],
+      "@db": ["db/index"], 
+      "@db/*": ["./db/*"],
+      "@module/*": ["./module/*"],
+      "@scheduler/*": ["./scheduler/*"],
+      "@type/*": ["./type/*"],
+      "@common/*": ["./common/*"],
+      "@util/*": ["./util/*"],
     }
   },
   "rules": {
     "@typescript-eslint/no-unsafe-call": ["off"],
     "@typescript-eslint/no-unsafe-member-access": ["off"],
     "@typescript-eslint/explicit-function-return-type": "off",
-    "@typescript-eslint/no-explicit-any": "off"
+    "@typescript-eslint/no-explicit-any": "off",
+    "@typescript-eslint/no-unsafe-assignment": ["off"]
   },
-  "include": ["./**/*.ts"],
-  "exclude": ["dist", "node_modules"]
+  "include": ["src/**/*", "tsconfig.json", "data-source.ts"],
+  "exclude": ["node_modules", "dist"]
 }

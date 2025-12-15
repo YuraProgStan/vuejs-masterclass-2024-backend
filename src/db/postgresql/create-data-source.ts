@@ -2,6 +2,9 @@ import { DataSource, DataSourceOptions } from 'typeorm';
 import { ConfigService } from '@nestjs/config';
 import { ProjectEntity } from './entity/project.entity';
 import { TaskEntity } from './entity/task.entity';
+import { UserEntity } from './entity/user.entity';
+import { RoleEntity } from './entity/role.entity';
+import { TokenEntity } from './entity/token.entity';
 
 export const createDataSource = (configService: ConfigService): DataSource => {
   return new DataSource({
@@ -11,7 +14,7 @@ export const createDataSource = (configService: ConfigService): DataSource => {
     username: configService.get<string>('app.postgresUser'),
     password: configService.get<string>('app.postgresPassword'),
     database: configService.get<string>('app.postgresDb'),
-    entities: [ProjectEntity, TaskEntity],
+    entities: [ProjectEntity, TaskEntity, UserEntity, RoleEntity, TokenEntity],
     migrations: [],
     synchronize: true,
     logging: true,
@@ -31,7 +34,7 @@ export const createDataSourceOptionsFromEnv = (
     username: env.POSTGRES_USER,
     password: env.POSTGRES_PASSWORD,
     database: env.POSTGRES_DB,
-    entities: [ProjectEntity, TaskEntity],
+    entities: [ProjectEntity, TaskEntity, UserEntity, RoleEntity, TokenEntity],
     migrations: [],
     synchronize: true,
     logging: true,

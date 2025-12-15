@@ -27,7 +27,6 @@ async function bootstrap() {
       'Authorization',
       'Content-Type',
       'X-Requested-With',
-      'x-api-key',
       'Accept-Language',
     ],
   });

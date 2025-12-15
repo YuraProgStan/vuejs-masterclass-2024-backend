@@ -5,7 +5,10 @@ import {
   DeepPartial,
   SaveOptions,
   FindOptionsWhere,
+  UpdateResult,
+  InsertResult,
 } from 'typeorm';
+import { QueryDeepPartialEntity } from 'typeorm/query-builder/QueryPartialEntity';
 
 interface RelationOptions<Entity> {
   name: keyof Entity & string;
@@ -25,12 +28,32 @@ export class BaseRepository<Entity extends ObjectLiteral> {
     this.repo = dataSource.getRepository(entity);
   }
 
+  public async insert(
+    data: QueryDeepPartialEntity<Entity> | QueryDeepPartialEntity<Entity>[],
+  ): Promise<InsertResult> {
+    return this.repo.insert(data);
+  }
+
   public async save(
     data: DeepPartial<Entity>,
     options?: SaveOptions,
   ): Promise<Entity> {
     const entity = this.repo.create(data);
     return this.repo.save(entity, options);
+  }
+
+  public async update(
+    criteria: FindOptionsWhere<Entity>,
+    data: QueryDeepPartialEntity<Entity>,
+  ): Promise<boolean> {
+    const updateResult: UpdateResult = await this.repo.update(criteria, data);
+
+    return !!updateResult.affected;
+  }
+
+  async delete(id: string): Promise<number> {
+    const result = await this.repo.delete(id);
+    return result.affected ?? 0;
   }
 
   public async getAll(props: GetAllOptions<Entity> = {}): Promise<Entity[]> {

@@ -11,6 +11,12 @@ export interface AppConfiguration {
   postgresPort: number;
   postgresUser: string;
   frontendBaseUrl: string;
+  jwtSecret: string;
+  accessTokenExpiresIn: string;
+  mailUser: string;
+  mailAppPassword: string;
+  mailHost: string;
+  mailPort: number;
 }
 
 export const appConfig = registerAs(
@@ -26,5 +32,11 @@ export const appConfig = registerAs(
     postgresPort: parseInt(process.env.POSTGRES_PORT || '5432', 10),
     postgresUser: process.env.POSTGRES_USER ?? '',
     frontendBaseUrl: `http://${process.env.FRONTEND_BASE_URL}`,
+    jwtSecret: process.env.JWT_SECRET ?? '',
+    accessTokenExpiresIn: process.env.ACCESS_TOKEN_EXPIRES_IN || '15m',
+    mailUser: process.env.MAIL_USER ?? '',
+    mailAppPassword: process.env.MAIL_APP_PASSWORD ?? '',
+    mailHost: process.env.MAIL_HOST ?? '',
+    mailPort: parseInt(process.env.MAIL_PORT || '465', 10),
   }),
 );
