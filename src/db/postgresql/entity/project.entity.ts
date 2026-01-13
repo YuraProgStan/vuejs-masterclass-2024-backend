@@ -1,7 +1,15 @@
-import { Entity, Column, Unique, OneToMany } from 'typeorm';
+import {
+  Entity,
+  Column,
+  Unique,
+  OneToMany,
+  ManyToOne,
+  JoinColumn,
+} from 'typeorm';
 import { BaseEntity } from './base-entity';
 import { TaskEntity } from './task.entity';
 import { ECarrentStatus } from '../../../constant';
+import { UserEntity } from './user.entity';
 
 @Entity({ name: 'projects' })
 @Unique('project_slug', ['slug'])
@@ -27,4 +35,11 @@ export class ProjectEntity extends BaseEntity {
 
   @OneToMany(() => TaskEntity, (task) => task.projects)
   tasks?: TaskEntity[];
+
+  @Column({ type: 'bigint' })
+  userId: string;
+
+  @ManyToOne(() => UserEntity, { nullable: false })
+  @JoinColumn({ name: 'userId' })
+  users?: UserEntity;
 }

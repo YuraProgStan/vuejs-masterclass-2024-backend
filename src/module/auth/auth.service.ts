@@ -227,4 +227,8 @@ export class AuthService {
 
     return { message: 'Reset email sent' };
   }
+
+  async getUserById(id: string): Promise<UserEntity | null> {
+    return this.userService.getOne({ id });
+  }
 }

@@ -1,14 +1,51 @@
 import { DataSource } from 'typeorm';
 import { ProjectEntity } from '../entity/project.entity';
 import { TaskEntity } from '../entity/task.entity';
+import { UserEntity } from '../entity/user.entity';
+import { RoleEntity } from '../entity/role.entity';
 import { fakerEN_US as faker } from '@faker-js/faker';
-import { ECarrentStatus } from '../../../constant';
+import { ECarrentStatus, EMode } from '../../../constant';
+import { hash } from '../../../util';
 
 const numEntriesPerTable = 10;
 
 export const projectSeed = async (ds: DataSource) => {
+  const userRepo = ds.getRepository(UserEntity);
+  const roleRepo = ds.getRepository(RoleEntity);
   const projectRepo = ds.getRepository(ProjectEntity);
   const taskRepo = ds.getRepository(TaskEntity);
+
+  let rootUser = await userRepo.findOne({
+    where: { email: 'yurastanish@gmail.com' },
+    relations: ['roles'],
+  });
+
+  if (!rootUser) {
+    let adminRole = await roleRepo.findOne({ where: { name: 'ADMIN' } });
+    if (!adminRole) {
+      adminRole = await roleRepo.save(
+        roleRepo.create({ name: 'ADMIN', description: 'admin role' }),
+      );
+    }
+    const encryptedPassword = await hash(
+      process.env.PASSWORD_ROOT_ADMIN ?? 'admin',
+    );
+
+    rootUser = await userRepo.save(
+      userRepo.create({
+        username: 'admin',
+        fullname: 'Root Administrator',
+        email: process.env.MAIL_ROOT_ADMIN,
+        encryptedPassword,
+        mode: EMode.DARK,
+        isActive: true,
+        roles: [adminRole],
+        bio: 'The main testing account',
+        avatarUrl: 'https://i.pravatar.cc/150?u=1', //faker.image.avatar(),
+      }),
+    );
+    console.log('Root user created');
+  }
 
   const createRandomProject = () => {
     const name = faker.lorem.words(3);
@@ -20,7 +57,8 @@ export const projectSeed = async (ds: DataSource) => {
         ECarrentStatus.IN_PROGRESS,
         ECarrentStatus.COMPLETED,
       ]),
-      collaborators: faker.helpers.arrayElements(['1', '2', '3']),
+      userId: rootUser.id,
+      collaborators: faker.helpers.arrayElements([rootUser.id]),
     };
   };
 
@@ -52,8 +90,9 @@ export const projectSeed = async (ds: DataSource) => {
         ECarrentStatus.COMPLETED,
       ]),
       dueDate: faker.date.future(),
+      userId: rootUser.id,
       projectId: faker.helpers.arrayElement(projectIds),
-      collaborators: faker.helpers.arrayElements(['1', '2', '3']),
+      collaborators: faker.helpers.arrayElements([rootUser.id]),
     };
   };
 

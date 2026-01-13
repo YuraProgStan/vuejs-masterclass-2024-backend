@@ -2,6 +2,7 @@ import { Entity, Column, Unique, ManyToOne, JoinColumn } from 'typeorm';
 import { BaseEntity } from './base-entity';
 import { ECarrentStatus } from '../../../constant';
 import { ProjectEntity } from './project.entity';
+import { UserEntity } from './user.entity';
 
 @Entity({ name: 'tasks' })
 @Unique('task_slug', ['slug'])
@@ -31,6 +32,13 @@ export class TaskEntity extends BaseEntity {
   @ManyToOne(() => ProjectEntity, { nullable: false })
   @JoinColumn({ name: 'projectId' })
   projects?: ProjectEntity;
+
+  @Column({ type: 'bigint' })
+  userId: string;
+
+  @ManyToOne(() => UserEntity, { nullable: false })
+  @JoinColumn({ name: 'userId' })
+  users?: UserEntity;
 
   @Column('varchar', { array: true, default: () => 'ARRAY[]::varchar[]' })
   collaborators: string[];

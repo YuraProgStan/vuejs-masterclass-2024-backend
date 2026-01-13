@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import { DataSource } from 'typeorm';
 import { createDataSourceOptionsFromEnv } from '../create-data-source';
-// import { projectSeed } from './project.seed';
+import { projectSeed } from './project.seed';
 import { roleSeed } from './role.seed';
 
 const run = async () => {
@@ -10,9 +10,8 @@ const run = async () => {
 
   console.log('DB connected. Running seeds...');
 
-  // await projectSeed(ds);
-
   await roleSeed(ds);
+  await projectSeed(ds);
 
   await ds.destroy();
   console.log('Seeding complete');

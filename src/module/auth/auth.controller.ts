@@ -3,6 +3,7 @@ import { UserEntity } from '@db/index';
 import { AuthService } from '@module/auth/auth.service';
 import { ChangePasswordDto } from '@module/auth/dto/change-password.dto';
 import { RegisterUserDto } from '@module/auth/dto/crate-user.dto';
+import { IJwtPayload } from '@module/auth/types/jwt-payload.type';
 import {
   Body,
   Controller,
@@ -61,22 +62,22 @@ export class AuthController {
   }
 
   @Get('me')
-  me(@CurrentUser() user: UserEntity) {
-    return user;
+  me(@CurrentUser() user: IJwtPayload) {
+    return this.authService.getUserById(user.sub);
   }
 
   @Post('logout')
-  async logout(@CurrentUser() user: UserEntity) {
-    return this.authService.logout(user.id);
+  async logout(@CurrentUser() user: IJwtPayload) {
+    return this.authService.logout(user.sub);
   }
 
   @Patch('change-password')
   async changePassword(
-    @CurrentUser() user: UserEntity,
+    @CurrentUser() user: IJwtPayload,
     @Body() dto: ChangePasswordDto,
   ) {
     return this.authService.changePassword(
-      user.id,
+      user.sub,
       dto.oldPassword,
       dto.newPassword,
     );
