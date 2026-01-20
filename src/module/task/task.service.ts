@@ -2,10 +2,11 @@ import { Injectable, BadRequestException } from '@nestjs/common';
 import { TaskRepository } from './task.repository';
 import { TaskEntity } from '../../db/index';
 import { TaskCreateDto } from './dto/task.create.dto';
+import { TaskUpdateDto } from './dto/task.update.dto';
 
 @Injectable()
 export class TaskService {
-  constructor(private taskRepository: TaskRepository) {}
+  constructor(private taskRepository: TaskRepository) { }
   async getAll(): Promise<TaskEntity[]> {
     try {
       return await this.taskRepository.getAll({
@@ -34,16 +35,14 @@ export class TaskService {
   }
 
   async save(dto: TaskCreateDto): Promise<TaskEntity> {
-    const exist = await this.taskRepository.getOne({
-      where: { slug: dto.slug },
-    });
-
-    if (exist) {
-      throw new BadRequestException(
-        `Project with slug "${dto.slug}" already exists`,
-      );
-    }
-
     return this.taskRepository.save(dto);
+  }
+
+  async update(id: string, dto: TaskUpdateDto): Promise<boolean> {
+    return await this.taskRepository.update({ id }, dto);
+  }
+
+  async delete(id: string): Promise<number> {
+    return await this.taskRepository.delete(id);
   }
 }

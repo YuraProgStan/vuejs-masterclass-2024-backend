@@ -6,6 +6,9 @@ export class ProjectCreateDto {
   name: string;
 
   @IsString()
+  description: string;
+
+  @IsString()
   slug: string;
 
   @IsOptional()

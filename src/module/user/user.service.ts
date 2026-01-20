@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { UserRepository } from './user.repository';
 import { UserEntity } from '@db/index';
-import { FindOptionsWhere } from 'typeorm';
+import { FindOptionsWhere, In } from 'typeorm';
 import { RoleService } from '@module/role/role.service';
 
 @Injectable()
@@ -9,7 +9,7 @@ export class UserService {
   constructor(
     private userRepository: UserRepository,
     private roleService: RoleService,
-  ) {}
+  ) { }
 
   async getAll(): Promise<UserEntity[]> {
     try {
@@ -20,8 +20,16 @@ export class UserService {
     }
   }
 
+  async getByUserIds(userIds: string[]): Promise<UserEntity[]> {
+    return await this.userRepository.getAll({
+      where: { id: In(userIds) },
+    });
+  }
+
   async getOne(options: Partial<UserEntity>): Promise<UserEntity | null> {
-    return await this.userRepository.getOne({ where: options });
+    const data = await this.userRepository.getOne({ where: options });
+    console.log('data = ', data);
+    return data;
   }
 
   async getByEmail(email: string): Promise<UserEntity | null> {

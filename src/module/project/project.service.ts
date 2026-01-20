@@ -2,13 +2,18 @@ import { Injectable, BadRequestException } from '@nestjs/common';
 import { ProjectRepository } from './project.repository';
 import { ProjectCreateDto } from './dto/project.create.dto';
 import { ProjectEntity } from '@db/index';
+import { ProjectUpdateDto } from './dto/project.update.dto';
 
 @Injectable()
 export class ProjectService {
-  constructor(private projectRepository: ProjectRepository) {}
+  constructor(private projectRepository: ProjectRepository) { }
   async getAll(): Promise<ProjectEntity[]> {
     try {
-      return await this.projectRepository.getAll();
+      return await this.projectRepository.getAll({
+        relations: [
+          { name: 'tasks', select: ['id', 'name', 'status', 'dueDate'] },
+        ],
+      });
     } catch (error) {
       console.error('Failed to fetch carrier', error);
       throw error;
@@ -25,7 +30,7 @@ export class ProjectService {
       relations: [
         {
           name: 'tasks',
-          select: ['id', 'name', 'description', 'slug', 'dueDate'],
+          select: ['id', 'name', 'description', 'dueDate'],
         },
       ],
     });
@@ -43,5 +48,9 @@ export class ProjectService {
     }
 
     return this.projectRepository.save(dto);
+  }
+
+  async update(id: string, dto: ProjectUpdateDto): Promise<boolean> {
+    return await this.projectRepository.update({ id }, dto);
   }
 }

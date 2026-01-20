@@ -84,7 +84,6 @@ export const projectSeed = async (ds: DataSource) => {
     return {
       name,
       description: faker.lorem.paragraph(),
-      slug: name.toLowerCase().replace(/ /g, '-'),
       status: faker.helpers.arrayElement([
         ECarrentStatus.IN_PROGRESS,
         ECarrentStatus.COMPLETED,
@@ -101,13 +100,7 @@ export const projectSeed = async (ds: DataSource) => {
   });
 
   for (const t of tasks) {
-    const exist = await taskRepo.findOne({ where: { slug: t.slug } });
-    if (!exist) {
-      await taskRepo.save(taskRepo.create(t));
-      console.log('Created task:', t.slug);
-    } else {
-      console.log('Already exists:', t.slug);
-    }
+    await taskRepo.save(taskRepo.create(t));
   }
 };
 

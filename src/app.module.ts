@@ -8,9 +8,10 @@ import { AuthModule } from './module/auth/auth.module';
 import { APP_GUARD } from '@nestjs/core';
 import { JwtAuthGuard } from '@common/index';
 import { JwtStrategy } from '@module/auth/jwt.strategy';
+import { UserModule } from '@module/user/user.module';
 
 @Module({
-  imports: [ConfigAppModule, ProjectModule, TaskModule, AuthModule],
+  imports: [ConfigAppModule, ProjectModule, TaskModule, AuthModule, UserModule],
   controllers: [AppController],
   providers: [
     AppService,

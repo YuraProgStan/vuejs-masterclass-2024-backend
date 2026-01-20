@@ -29,7 +29,7 @@ export class AuthService {
     private readonly tokenService: TokenService,
     private readonly mailService: MailService,
     private readonly jwtService: JwtService,
-  ) {}
+  ) { }
 
   async register(dto: {
     email: string;
@@ -140,17 +140,21 @@ export class AuthService {
     const saved = await this.tokenService.save(tokenDto);
     return saved.token;
   }
-
-  async rotateRefreshToken(token: string): Promise<string> {
+  async rotateRefreshToken(token: string) {
     const t = await this.tokenService.getByTokenAndType(
       token,
       ETokenEntityType.REFRESH,
     );
+
     if (!t || isTokenExpired(t.expiresAt))
       throw new UnauthorizedException('Refresh expired');
 
+    const user = await this.userService.getById(t.userId); // Переконайтеся, що метод існує
+    if (!user) throw new UnauthorizedException('User not found');
+
     await this.tokenService.delete(t.id as string);
-    return this.generateRefreshToken(t.userId);
+
+    return this.login(user);
   }
 
   async createResetPasswordToken(email: string): Promise<TokenEntity | null> {

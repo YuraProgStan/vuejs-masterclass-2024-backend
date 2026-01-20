@@ -8,9 +8,6 @@ export class TaskCreateDto {
   @IsString()
   description: string;
 
-  @IsString()
-  slug: string;
-
   @IsOptional()
   @IsEnum(ECarrentStatus)
   status?: ECarrentStatus;
@@ -18,8 +15,12 @@ export class TaskCreateDto {
   @IsString()
   projectId: string;
 
+  @IsOptional()
   @IsDate()
-  dueDate: Date;
+  dueDate?: Date;
+
+  @IsString()
+  userId: string;
 
   @IsArray()
   @IsString({ each: true })

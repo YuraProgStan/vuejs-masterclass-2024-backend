@@ -5,16 +5,12 @@ import { ProjectEntity } from './project.entity';
 import { UserEntity } from './user.entity';
 
 @Entity({ name: 'tasks' })
-@Unique('task_slug', ['slug'])
 export class TaskEntity extends BaseEntity {
   @Column({ type: 'varchar', nullable: false })
   name: string;
 
   @Column({ type: 'varchar', nullable: false })
   description: string;
-
-  @Column({ type: 'varchar', unique: true, nullable: false })
-  slug: string;
 
   @Column({
     type: 'enum',

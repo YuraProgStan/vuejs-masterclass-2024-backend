@@ -24,7 +24,7 @@ interface GetAllOptions<Entity> {
 export class BaseRepository<Entity extends ObjectLiteral> {
   protected repo: Repository<Entity>;
 
-  constructor(entity: { new (): Entity }, dataSource: DataSource) {
+  constructor(entity: { new(): Entity }, dataSource: DataSource) {
     this.repo = dataSource.getRepository(entity);
   }
 
